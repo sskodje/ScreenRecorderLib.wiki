@@ -1,1 +1,1 @@
-Welcome to the ScreenRecorderLib wiki!
+Check out the [quickstart guide](https://github.com/sskodje/ScreenRecorderLib/wiki/Quickstart-guide-v5.x.x) for instructions on how to get started.
