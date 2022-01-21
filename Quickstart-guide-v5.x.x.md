@@ -44,7 +44,7 @@ To change the options, pass a RecorderOptions when creating the Recorder:
             {
                 SourceOptions = new SourceOptions
                 {
-                    //Pass a list of recordingsources.
+                    //Populate and pass a list of recordingsources.
                     RecordingSources = new List<RecordingSourceBase>()
                 },
                 OutputOptions = new OutputOptions
@@ -102,7 +102,7 @@ To change the options, pass a RecorderOptions when creating the Recorder:
                 },
                 OverlayOptions = new OverLayOptions
                 {
-                    //Pass a list of recording overlays.
+                    //Populate and pass a list of recording overlays.
                     Overlays = new List<RecordingOverlayBase>()
                 },
                 SnapshotOptions = new SnapshotOptions
