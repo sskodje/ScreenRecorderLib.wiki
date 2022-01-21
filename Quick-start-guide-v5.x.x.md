@@ -1,5 +1,5 @@
 
-# Basic usage:
+# Basic usage
 
 This will start a video recording to a file, using the default settings:
 
