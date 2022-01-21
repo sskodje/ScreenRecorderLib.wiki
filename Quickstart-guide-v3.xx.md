@@ -1,11 +1,6 @@
 # Basic usage:
 
 This will start a video recording using the default settings:
-* "Quality" encoding mode with quality 70.
-* H.264 video encoder with baseline profile.
-* 30fps
-* no audio
-* mouse pointer enabled
 
 ```csharp
         using ScreenRecorderLib;
