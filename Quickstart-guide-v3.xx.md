@@ -1,12 +1,11 @@
 # Basic usage:
 
-This will start a video recording using the default settings:
+This will start a video recording to a file, using the default setting
 
 ```csharp
         using ScreenRecorderLib;
         
         Recorder _rec;
-        Stream _outStream;
         void CreateRecording()
         {
             string videoPath = Path.Combine(Path.GetTempPath(), "test.mp4");
@@ -17,9 +16,6 @@ This will start a video recording using the default settings:
 	    //Record to a file
 	    string videoPath = Path.Combine(Path.GetTempPath(), "test.mp4");
             _rec.Record(videoPath);
-	    //..Or to a stream
-	    //_outStream = new MemoryStream();
-            //_rec.Record(_outStream);
         }
         void EndRecording()
         {
@@ -29,14 +25,10 @@ This will start a video recording using the default settings:
         {
 	    //Get the file path if recorded to a file
             string path = e.FilePath;	
-            //or do something with your stream
-	    //... something ...
-	    _outStream?.Dispose();
         }
         private void Rec_OnRecordingFailed(object sender, RecordingFailedEventArgs e)
         {
             string error = e.Error;
-            _outStream?.Dispose()
         }
         private void Rec_OnStatusChanged(object sender, RecordingStatusEventArgs e)
         {
