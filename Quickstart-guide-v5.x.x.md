@@ -42,6 +42,7 @@ This quickstart does not cover everything, but to see all features with examples
 ## Change the options with RecorderOptions:
 
 ```csharp
+            //These options must be set before starting the recording, and cannot be modified while recording.
             RecorderOptions options = new RecorderOptions
             {
                 SourceOptions = new SourceOptions
@@ -125,7 +126,9 @@ This quickstart does not cover everything, but to see all features with examples
                     LogFilePath = "recorder.log",
                     LogSeverityLevel = ScreenRecorderLib.LogLevel.Debug
                 }
-            }; 	    
+            };
+
+            Recorder rec = Recorder.CreateRecorder(options); 	    
 ```
 ## Change options during a recording with dynamic options:
 ```csharp
