@@ -217,3 +217,44 @@ This example shows how to add one or several monitors to record.
             //How the source stretches when resized.
             source.Stretch = StretchMode.Uniform;
 ```
+
+## Add overlays to recording:
+```csharp
+            //Here is a list of all supported overlay types and their properties.
+            //Overlays have an offset property that is the overlay position relative to the anchor point.
+            var overlays = new List<RecordingOverlayBase>();
+            overlays.Add(new VideoCaptureOverlay
+            {
+                AnchorPoint = Anchor.TopLeft,
+                Offset = new ScreenSize(100, 100),
+                Size = new ScreenSize(0, 250),
+                DeviceName = @"\\?\my_camera_device_name" //or null for system default camera
+            });
+            overlays.Add(new VideoOverlay
+            {
+                AnchorPoint = Anchor.TopRight,
+                SourcePath = @"MyVideo.mp4",
+                Offset = new ScreenSize(50, 50),
+                Size = new ScreenSize(0, 200)
+            });
+            overlays.Add(new ImageOverlay()
+            {
+                AnchorPoint = Anchor.Center,
+                SourcePath = @"MyImage.gif",
+                Offset = new ScreenSize(0, 0),
+                Size = new ScreenSize(0, 300),
+                Stretch = StretchMode.Fill
+            });
+            overlays.Add(new DisplayOverlay()
+            {
+                AnchorPoint = Anchor.TopLeft,
+                Offset = new ScreenSize(400, 100),
+                Size = new ScreenSize(300, 0)
+            });
+            overlays.Add(new WindowOverlay()
+            {
+                AnchorPoint = Anchor.BottomRight,
+                Offset = new ScreenSize(100, 100),
+                Size = new ScreenSize(300, 0)
+            });
+```
