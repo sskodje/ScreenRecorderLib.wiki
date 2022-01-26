@@ -202,3 +202,18 @@ This example shows how to add one or several monitors to record.
             sources.Add(new ImageRecordingSource(@"c:\MyImage.jpeg"));
             sources.Add(new ImageRecordingSource(@"c:\MyAnimatedImage.gif"));
 ```
+### Source properties
+```csharp
+            RecordingSourceBase source;
+            source.IsVideoCaptureEnabled = true;
+            //The anchor point of this source in the output canvas. This is used when the source does not exactly fill the output canvas.
+            source.AnchorPoint = Anchor.TopLeft;
+            //Override the size of this output
+            source.OutputSize = new ScreenSize(1920, 1080);
+            //Crops the source from the given rectangle.
+            source.SourceRect = new ScreenRect(100, 100, 500, 500);
+            //Offsets the source by the given amount on the output canvas
+            source.Position = new ScreenPoint(100, 100);
+            //How the source stretches when resized.
+            source.Stretch = StretchMode.Uniform;
+```
