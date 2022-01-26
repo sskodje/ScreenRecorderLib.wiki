@@ -1,7 +1,7 @@
 
 # Basic usage
 
-This will start a video recording to a file, using the default settings:
+### This will start a video recording to a file, using the default settings:
 
 ```csharp
         using ScreenRecorderLib;
@@ -124,3 +124,55 @@ To change the options, pass a RecorderOptions when creating the Recorder:
                     LogSeverityLevel = ScreenRecorderLib.LogLevel.Debug
                 }
             }; 	    
+```
+To select audio device to record, query from Recorder and use as input in AudioOptions:
+```csharp
+            List<AudioDevice> inputDevices = Recorder.GetSystemAudioDevices(AudioDeviceSource.InputDevices);
+            List<AudioDevice> outputDevices = Recorder.GetSystemAudioDevices(AudioDeviceSource.OutputDevices);
+            AudioDevice selectedOutputDevice = outputDevices.FirstOrDefault();//select one of the devices.. Passing empty string or null uses system default playback device.
+            AudioDevice selectedInputDevice = inputDevices.FirstOrDefault();//select one of the devices.. Passing empty string or null uses system default recording device.
+            var AudioOptions = new AudioOptions
+            {
+                IsAudioEnabled = true,
+                IsOutputDeviceEnabled = true,
+                IsInputDeviceEnabled = true,
+                AudioOutputDevice = selectedOutputDevice.DeviceName,
+                AudioInputDevice = selectedInputDevice.DeviceName
+            };    
+```
+
+If recording both an input device like a microphone and and the system output audio, the gain should be set using the volume options. By default, both sources are mixed together at 100%, which can lead to the audio clipping depending on the loudness of the source:
+```csharp
+	    //Here both sources are set to 50% gain, which will result in a quieter recording but with guaranteed no clipping.
+	    //You can configure this how you want for both sources, from 0.0 to 1.0 (or above).
+            RecorderOptions options = new RecorderOptions
+            {
+	       AudioOptions = new AudioOptions
+               {
+		InputVolume = 0.5,
+		OutputVolume = 0.5
+               }	
+            }   	    
+```
+
+You can pass a list of sources to record with SourceOptions:
+### monitors
+```csharp
+            var sources = new List<RecordingSourceBase>();
+            //You can add main monitor by a static MainMonitor property
+            var monitor1 = new DisplayRecordingSource(DisplayRecordingSource.MainMonitor);
+            //Or any monitor by device name
+            var monitor2 = new DisplayRecordingSource(@"\\.\DISPLAY2");
+            sources.Add(monitor1);
+            sources.Add(monitor2);
+            //Or you can all system monitors with the static Recorder.GetDisplays() function.
+            sources.AddRange(Recorder.GetDisplays());
+            RecorderOptions options = new RecorderOptions
+            {
+                SourceOptions = new SourceOptions
+                {
+                    RecordingSources = sources
+                }
+            };
+```
+You can pass a list of sources to record with SourceOptions. This example shows monitors
