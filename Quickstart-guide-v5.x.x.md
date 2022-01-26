@@ -176,7 +176,7 @@ This example shows how to add one or several monitors to record.
                 }
             };
 ```
-### Windows:
+### Windows
 ```csharp
             var sources = new List<RecordingSourceBase>();
             //To get a list of recordable windows on the system, you can use the static Recorder.GetWindows() function.
