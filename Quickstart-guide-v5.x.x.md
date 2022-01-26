@@ -155,8 +155,9 @@ If recording both an input device like a microphone and and the system output au
             }   	    
 ```
 
-### Select sources with SourceOptions:
-### monitors
+### Select source to record
+This example shows how to add one or several monitors to record.
+### Monitors:
 ```csharp
             var sources = new List<RecordingSourceBase>();
             //You can add main monitor by a static MainMonitor property
@@ -175,4 +176,29 @@ If recording both an input device like a microphone and and the system output au
                 }
             };
 ```
-You can pass a list of sources to record with SourceOptions. This example shows monitors
+### Windows:
+```csharp
+            var sources = new List<RecordingSourceBase>();
+            //To get a list of recordable windows on the system, you can use the static Recorder.GetWindows() function.
+            var allRecordableWindows = Recorder.GetWindows();
+            sources.Add(allRecordableWindows.FirstOrDefault());
+            //Or any window by passing the window handle
+            IntPtr windowHandle = GetWindowHandleFromTheWindowToRecord();
+            sources.Add(new WindowRecordingSource(windowHandle));
+```
+### Cameras
+```csharp
+            var sources = new List<RecordingSourceBase>();
+            //To get a list of recordable cameras and other video inputs on the system, you can use the static Recorder.GetSystemVideoCaptureDevices() function.
+            var allRecordableCameras = Recorder.GetSystemVideoCaptureDevices();
+            sources.Add(allRecordableCameras.FirstOrDefault());
+            //Or any input by passing the device name
+            sources.Add(new VideoCaptureRecordingSource(@"\\?\my_cameras_device_path"));
+```
+### Videos and images
+```csharp
+            var sources = new List<RecordingSourceBase>();
+            sources.Add(new VideoRecordingSource(@"c:\MyVideo.mp4"));
+            sources.Add(new ImageRecordingSource(@"c:\MyImage.jpeg"));
+            sources.Add(new ImageRecordingSource(@"c:\MyAnimatedImage.gif"));
+```
