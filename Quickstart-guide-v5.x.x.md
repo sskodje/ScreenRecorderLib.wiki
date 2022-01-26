@@ -127,6 +127,16 @@ This quickstart does not cover everything, but to see all features with examples
                 }
             }; 	    
 ```
+## Change options during a recording with dynamic options:
+```csharp
+            //Some options can be changed during a recording. These options can be modified through GetDynamicOptionsBuilder() on the Recorder object.
+            //This example changes the volume of the audio input device to 0.
+            Recorder rec = Recorder.CreateRecorder();
+            //start recording...
+            rec.GetDynamicOptionsBuilder()
+                    .SetDynamicAudioOptions(new DynamicAudioOptions { InputVolume = 0 })
+                    .Apply();
+```
 ## Select audio device to record:
 ```csharp
             List<AudioDevice> inputDevices = Recorder.GetSystemAudioDevices(AudioDeviceSource.InputDevices);
