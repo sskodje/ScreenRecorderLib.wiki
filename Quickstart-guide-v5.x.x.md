@@ -1,7 +1,7 @@
 
 # Basic usage
 
-### Start a video recording to a file using default settings:
+## Start a video recording to a file using default settings:
 
 ```csharp
         using ScreenRecorderLib;
@@ -37,7 +37,7 @@
         }
 ```
 
-### Change the options with RecorderOptions:
+## Change the options with RecorderOptions:
 
 ```csharp
             RecorderOptions options = new RecorderOptions
@@ -125,7 +125,7 @@
                 }
             }; 	    
 ```
-### Select audio device to record:
+## Select audio device to record:
 ```csharp
             List<AudioDevice> inputDevices = Recorder.GetSystemAudioDevices(AudioDeviceSource.InputDevices);
             List<AudioDevice> outputDevices = Recorder.GetSystemAudioDevices(AudioDeviceSource.OutputDevices);
