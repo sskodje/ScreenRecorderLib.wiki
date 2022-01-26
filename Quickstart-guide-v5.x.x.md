@@ -1,6 +1,8 @@
 
 # Basic usage
 
+This quickstart does not cover everything, but to see all features with examples, check out the sample project.
+
 ## Start a video recording to a file using default settings:
 
 ```csharp
