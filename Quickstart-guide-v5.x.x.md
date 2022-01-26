@@ -1,7 +1,7 @@
 
 # Basic usage
 
-### This will start a video recording to a file, using the default settings:
+### Start a video recording to a file using default settings:
 
 ```csharp
         using ScreenRecorderLib;
@@ -37,7 +37,7 @@
         }
 ```
 
-To change the options, pass a RecorderOptions when creating the Recorder:
+### Change the options with RecorderOptions:
 
 ```csharp
             RecorderOptions options = new RecorderOptions
@@ -125,7 +125,7 @@ To change the options, pass a RecorderOptions when creating the Recorder:
                 }
             }; 	    
 ```
-To select audio device to record, query from Recorder and use as input in AudioOptions:
+### Select audio device to record:
 ```csharp
             List<AudioDevice> inputDevices = Recorder.GetSystemAudioDevices(AudioDeviceSource.InputDevices);
             List<AudioDevice> outputDevices = Recorder.GetSystemAudioDevices(AudioDeviceSource.OutputDevices);
@@ -155,7 +155,7 @@ If recording both an input device like a microphone and and the system output au
             }   	    
 ```
 
-You can pass a list of sources to record with SourceOptions:
+### Select sources with SourceOptions:
 ### monitors
 ```csharp
             var sources = new List<RecordingSourceBase>();
