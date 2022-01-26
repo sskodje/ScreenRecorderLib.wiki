@@ -155,9 +155,9 @@ If recording both an input device like a microphone and and the system output au
             }   	    
 ```
 
-### Select source to record
+## Select source to record:
 This example shows how to add one or several monitors to record.
-### Monitors:
+### Monitors
 ```csharp
             var sources = new List<RecordingSourceBase>();
             //You can add main monitor by a static MainMonitor property
