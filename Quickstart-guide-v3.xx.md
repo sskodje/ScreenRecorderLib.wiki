@@ -86,15 +86,18 @@ To select audio device to record, query from Recorder and use as input in AudioO
 ```csharp
             List<string> inputDevices = Recorder.GetSystemAudioDevices(AudioDeviceSource.InputDevices);
 	    List<string> outputDevices = Recorder.GetSystemAudioDevices(AudioDeviceSource.OutputDevices);
-	    string selectedOutputDevice = //select one of the devices.. Passing empty string or null uses system default playback device.
-	    string selectedInputDevice = //select one of the devices.. Passing empty string or null uses system default recording device.
-	    AudioOptions = new AudioOptions
+	    string selectedInputDevice = inputDevices.FirstOrDefault(); //select one of the devices.. Passing empty string or null uses system default playback device.
+	    string selectedOutputDevice = outputDevices.FirstOrDefault(); //select one of the devices.. Passing empty string or null uses system default recording device.
+            RecorderOptions options = new RecorderOptions
             {
-                 IsAudioEnabled = true,
-		 IsOutputDeviceEnabled = true,
-                 IsInputDeviceEnabled = true,
-                 AudioOutputDevice = selectedOutputDevice,
-                 AudioInputDevice = selectedInputDevice
+	        AudioOptions = new AudioOptions
+                {
+                   IsAudioEnabled = true,
+		   IsOutputDeviceEnabled = true,
+                   IsInputDeviceEnabled = true,
+                   AudioOutputDevice = selectedOutputDevice,
+                   AudioInputDevice = selectedInputDevice
+                }
             }	   	    
 ```
 
@@ -102,11 +105,14 @@ If recording both an input device like a microphone and and the system output au
 ```csharp
 	    //Here both sources are set to 50% gain, which will result in a quieter recording but with guaranteed no clipping.
 	    //You can configure this how you want for both sources, from 0.0 to 1.0 (or above).
-	    AudioOptions = new AudioOptions
+            RecorderOptions options = new RecorderOptions
             {
+	       AudioOptions = new AudioOptions
+               {
 		InputVolume = 0.5,
 		OutputVolume = 0.5
-            }	   	    
+               }	
+            }   	    
 ```
 
 To record a single window, you can set the RecorderApi in RecorderOptions to WindowsGraphicsCapture and pass a HWND to the window you wish to record. For convenience, if you want to list all recordable windows, you can get them with the static method Recorder.GetWindows():
