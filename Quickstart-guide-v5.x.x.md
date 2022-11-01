@@ -206,9 +206,16 @@ This example shows how to add one or several monitors to record.
             var sources = new List<RecordingSourceBase>();
             //To get a list of recordable cameras and other video inputs on the system, you can use the static Recorder.GetSystemVideoCaptureDevices() function.
             var allRecordableCameras = Recorder.GetSystemVideoCaptureDevices();
-            sources.Add(allRecordableCameras.FirstOrDefault());
+	    var cameraSource = allRecordableCameras.FirstOrDefault();
             //Or any input by passing the device name
-            sources.Add(new VideoCaptureRecordingSource(@"\\?\my_cameras_device_path"));
+            cameraSource = new VideoCaptureRecordingSource(@"\\?\my_cameras_device_path");
+	    sources.Add(cameraSource);
+```
+Cameras with several available capture formats, resolution, framerate, etc. can be configured by querying the static Recorder.GetSupportedVideoCaptureFormatsForDevice function.
+If no format is specified, the camera default will be used.
+```csharp
+	    var availableFormats = Recorder.GetSupportedVideoCaptureFormatsForDevice(cameraSource.DeviceName);
+	    cameraSource.CaptureFormat = availableFormats.FirstOrDefault();
 ```
 ### Videos and images
 ```csharp
