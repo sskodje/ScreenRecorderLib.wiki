@@ -131,14 +131,52 @@ This quickstart does not cover everything, but to see all features with examples
             Recorder rec = Recorder.CreateRecorder(options); 	    
 ```
 ## Change options during a recording with dynamic options:
+Some options can be modified through GetDynamicOptionsBuilder() on the Recorder object with a recording in progress.
+### This example changes the volume of the audio input device to 0.
 ```csharp
-            //Some options can be modified through GetDynamicOptionsBuilder() on the Recorder object with a recording in progress.
-            //This example changes the volume of the audio input device to 0.
             Recorder rec = Recorder.CreateRecorder();
             //start recording...
+            rec.Record("MyVideo.mp4");
             rec.GetDynamicOptionsBuilder()
                     .SetDynamicAudioOptions(new DynamicAudioOptions { InputVolume = 0 })
                     .Apply();
+```
+### This example changes the source of an overlay while recording.
+```csharp
+            RecorderOptions options = RecorderOptions.DefaultMainMonitor;
+            var overlay = new ImageOverlay() { SourcePath = "MyImage.png" };
+            options.OverlayOptions = new OverLayOptions
+            {
+                Overlays = new List<RecordingOverlayBase> { overlay }
+            };
+            Recorder rec = Recorder.CreateRecorder(options);
+            //start recording....
+            rec.Record("MyVideo.mp4");
+            //At some point in the recording, you may want to change the source of the overlay to another picture
+            overlay.SourcePath = "MyImage2.png";
+            rec?.GetDynamicOptionsBuilder()
+                .SetUpdatedOverlay(overlay)
+                .Apply();
+```
+### This example changes the path of a display recording while recording.
+```csharp
+            var displaySource = new DisplayRecordingSource() { DeviceName = @"\\.\DISPLAY1" };
+            RecorderOptions options = new RecorderOptions
+            {
+                SourceOptions = new SourceOptions
+                {
+                    RecordingSources = new List<RecordingSourceBase> { displaySource }
+                }
+            };
+
+            Recorder rec = Recorder.CreateRecorder();
+            //start recording....
+            rec.Record("MyVideo.mp4");
+            //At some point in the recording, you may want to change the recording source to another display
+            displaySource.DeviceName = @"\\.\DISPLAY2";
+            rec?.GetDynamicOptionsBuilder()
+                .SetUpdatedRecordingSource(displaySource)
+                .Apply();
 ```
 ## Select audio device to record:
 ```csharp
