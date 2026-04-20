@@ -39,7 +39,7 @@ This quickstart does not cover everything, but to see all features with examples
         }
 ```
 
-## You can also pass a stream object instead of a file path:
+## You can pass a stream object instead of a file path:
 ```csharp
             Stream stream = File.Create(videoPath);   
             _rec.Record(stream);
