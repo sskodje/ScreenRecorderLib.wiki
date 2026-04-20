@@ -16,8 +16,8 @@ This quickstart does not cover everything, but to see all features with examples
             _rec.OnRecordingComplete += Rec_OnRecordingComplete;
             _rec.OnRecordingFailed += Rec_OnRecordingFailed;
             _rec.OnStatusChanged += Rec_OnStatusChanged;
-	    //Record to a file
-	    string videoPath = Path.Combine(Path.GetTempPath(), "test.mp4");
+	        //Record to a file.
+	        string videoPath = Path.Combine(Path.GetTempPath(), "test.mp4");
             _rec.Record(videoPath);
         }
         void EndRecording()
@@ -37,6 +37,12 @@ This quickstart does not cover everything, but to see all features with examples
         {
             RecorderStatus status = e.Status;
         }
+```
+
+## You can also pass a stream object instead of a file path:
+```csharp
+            Stream stream = File.Create(videoPath);   
+            _rec.Record(stream);
 ```
 
 ## Change the options with RecorderOptions:
