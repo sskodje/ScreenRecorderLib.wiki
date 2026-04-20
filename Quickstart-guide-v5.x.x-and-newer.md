@@ -39,10 +39,18 @@ This quickstart does not cover everything, but to see all features with examples
         }
 ```
 
-## Pass a stream object instead of a file path:
+### Pass a stream object instead of a file path:
 ```csharp
             Stream stream = File.Create(videoPath);   
             _rec.Record(stream);
+```
+
+### Take a snapshot during recording:
+```csharp  
+            Stream stream = File.Create(snapshotPath); 
+            _rec.Snapshot(stream );
+            //or directly to a file path
+            _rec.Snapshot(snapshotPath);
 ```
 
 ## Change the options with RecorderOptions:
