@@ -1,3 +1,6 @@
+### Breaking changes in v7.0.0:
+* Audio sources must now manually be configured in AudioOptions, and no longer automatically defaults to system audio.
+* Several deprecated options were removed in this release.
 ### Breaking changes in v5.0.0:
 There are many breaking changes to RecorderOptions. Check out the [quickstart guide](https://github.com/sskodje/ScreenRecorderLib/wiki/Quickstart-guide-v5.x.x) for more info on the new layout.
 
